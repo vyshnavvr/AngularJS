@@ -1,0 +1,17 @@
+<div ng-app="myApp" ng-controller="moviesController">
+  <h2>Movie Library</h2>
+
+  <div class="movie-grid">
+    
+    <div class="movie-card" ng-repeat="i in movie.movies">
+      
+    <img ng-src="{{i.thumbnail}}" alt="{{i.title}}" style="width:150px; height:auto;">
+      
+      <h3>{{i.title}}</h3>
+      <p><strong>Language:</strong>{{i.language}}</p>
+      <p><strong>Rating:</strong>{{i.rating}}/10</p>
+      
+    </div>
+    
+  </div>
+</div>

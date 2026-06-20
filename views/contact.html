@@ -1,0 +1,67 @@
+<form name="stdForm" novalidate>
+
+        <label>
+            Name:
+            <input type="text"
+                   name="name"
+                   placeholder="Name"
+                   ng-model="name"
+                   required>
+        </label>
+        <br>
+
+        <p ng-if="stdForm.name.$dirty && stdForm.name.$error.required">
+            Name is required
+        </p>
+
+        <br>
+
+        
+
+        <label>
+            Phone Number:
+            <input type="text"
+                   name="num"
+                   placeholder="Phone Number"
+                   ng-model="num"
+                   ng-pattern="/^[0-9]{10}$/"
+                   required>
+        </label>
+        <br>
+
+        <p ng-if="stdForm.num.$dirty && stdForm.num.$error.required">
+            Phone number is required
+        </p>
+
+        <p ng-if="stdForm.num.$dirty && stdForm.num.$error.pattern">
+            Phone number must contain exactly 10 digits
+        </p>
+
+        <br>
+
+        <label>
+            Email:
+            <input type="email"
+                   name="email"
+                   placeholder="Email"
+                   ng-model="email"
+                   required>
+        </label>
+        <br>
+
+        <p ng-if="stdForm.email.$dirty && stdForm.email.$error.required">
+            Email is required
+        </p>
+
+        <p ng-if="stdForm.email.$dirty && stdForm.email.$error.email">
+            Enter a valid email address
+        </p>
+
+        <br>
+        
+        <button type="submit" ng-disabled="stdForm.$invalid" onclick="submit()">
+            Submit
+        </button>
+        
+
+    </form>
